@@ -53,6 +53,7 @@ For changes, perform a browser smoke test covering:
 - The canvas uses its own centimetre world coordinates rather than pixel coordinates for physics and interaction. Keep optical calculations in `state.a`, `state.f`, and `state.h`; use conversion helpers before drawing or hit testing.
 - Keep object coordinates on the left side of the lens (`x = -a`) and positive-side real-image coordinates on the right. Negative `b` values represent virtual images on the object side.
 - Treat `a = f` as the parallel-ray regime; `computeOptics()` intentionally leaves `b`, `mag`, and `yi` null rather than returning infinity.
+- The drawn lens thickness is a visual cue that varies inversely with focal length; keep it synchronized with `state.f` when changing the lens or focus rendering.
 - Use gentle snap behavior near `f` and `2f` for pointer dragging, consistent with the existing control code.
 - Keep ray colors and meanings stable:
   - Sky blue: parallel ray to the rear focus.

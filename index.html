@@ -1150,7 +1150,7 @@
         // Lens body (biconvex)
         const lensTop = worldToPx(0, LENS_HALF_H, m).y;
         const lensBot = worldToPx(0, -LENS_HALF_H, m).y;
-        const lensThick = Math.max(12, m.scale * 3.8);
+        const lensThick = Math.max(12, m.scale * 3.8 * 15 / f);
 
         ctx.save();
         const grad = ctx.createLinearGradient(m.cx - lensThick, lensTop, m.cx + lensThick, lensBot);
